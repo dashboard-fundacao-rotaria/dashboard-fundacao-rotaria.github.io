@@ -830,6 +830,14 @@ select#filtro{
 .embed-secao-full{width:100%;margin:0 0 40px;padding:0 20px;}
 .embed-wrap-full{border-radius:16px;}
 .embed-wrap-full iframe{height:88vh;min-height:640px;max-height:1100px;}
+
+/* Adesão ao Seguro Solidário (ARCCA). O topo da página deles tem uma
+   faixa em branco com um "\" solto antes do cabeçalho azul: o iframe
+   sobe 28px e o overflow:hidden do .embed-wrap corta essa faixa. */
+.embed-wrap.arcca-embed iframe{
+  height:calc(82vh + 28px);min-height:668px;
+  margin-top:-28px;
+}
 @media (max-width:760px){
   .embed-wrap-full iframe{height:70vh;min-height:480px;}
 }
