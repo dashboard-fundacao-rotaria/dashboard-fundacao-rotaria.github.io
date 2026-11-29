@@ -15,10 +15,6 @@
 // A escolha de papel fica guardada em sessionStorage: dura enquanto a aba
 // do navegador estiver aberta, então a pessoa não vê o portão de novo ao
 // trocar de página dentro do site — só se abrir uma aba/sessão nova.
-// Isso é uma decisão de UX minha (não foi pedido explicitamente que
-// aparecesse a CADA página do site, e repetir isso a cada clique de menu
-// seria bem ruim de usar); se a ideia era aparecer sempre, é só trocar
-// sessionStorage por nada de cache aqui embaixo.
 // ============================================================================
 
 const CHAVE_ESCOLHA_PAPEL = 'papelVisitante';

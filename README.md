@@ -1,10 +1,12 @@
 # Fundação Rotária · Rotaract Brasil
 
 Site oficial de acompanhamento das contribuições do Rotaract Brasil à
-Fundação Rotária (The Rotary Foundation), desenvolvido para a equipe de
+Fundação Rotária (The Rotary Foundation), mantido pela equipe de
 assessoria nacional de Fundação Rotária. Reúne relatórios por distrito,
 reconhecimento aos destaques mensais, informações institucionais e o
 Programa de Reconhecimento do Ano Rotário 2026-27.
+
+**Site no ar:** https://dashboard-fundacao-rotaria.github.io/
 
 Site estático (HTML, CSS e JavaScript puros — sem build, sem backend,
 sem banco de dados), hospedado via GitHub Pages.
@@ -15,17 +17,16 @@ sem banco de dados), hospedado via GitHub Pages.
 
 O site funciona como um hub de navegação e comunicação, reunindo:
 
-- Relatórios de contribuição por distrito, incorporados via Looker Studio
-  (Google Data Studio);
-- Reconhecimento mensal aos distritos com maior contribuição;
-- As regras oficiais do Programa de Reconhecimento da Fundação Rotária;
+- Relatórios de contribuição por distrito, incorporados via Looker Studio;
+- Reconhecimento mensal aos distritos com maior contribuição (Destaques);
+- As regras do Programa de Reconhecimento da Fundação Rotária;
 - Apresentação da equipe nacional de assessoria;
 - Conteúdo institucional sobre a Fundação Rotária e formas de doar;
-- Portão de entrada (dirigente de distrito × membro de clube) com menu
-  de vídeos tutoriais de como doar, e cotação do dólar em tempo real na
-  navbar;
-- Carrossel rotativo com os projetos por área de enfoque na Início, e
-  atalhos pros destaques do mês, total de contribuição e como doar.
+- Portão de entrada (dirigente de distrito × membro de clube) com um menu
+  de vídeos tutoriais — como doar e como acessar os relatórios;
+- Cotação do Dólar Rotário na navbar, atualizada automaticamente;
+- Na Início, carrossel com os projetos por área de enfoque e atalhos para
+  os Destaques do mês, o total de contribuições e os vídeos tutoriais.
 
 ## Estrutura de páginas
 
@@ -39,102 +40,101 @@ O site funciona como um hub de navegação e comunicação, reunindo:
 | Projetos por Área de Enfoque | `projetos.html` |
 | Total de contribuição — Brasil / Área 29 / Área 31 | `estat-geral.html`, `estat-area29.html`, `estat-area31.html` |
 | Doações por Fundo | `estat-fundo.html` |
-| QTD Rotary Direct | `rotary-direct.html` |
+| Rotary Direct | `rotary-direct.html` |
 | ABTRF | `abtrf.html` |
-| Campanhas (fora do menu até ter conteúdo) | `campanhas.html` |
 | Fale Conosco | `contato.html` |
+| Campanhas (fora do menu até ter conteúdo) | `campanhas.html` |
 
-O menu de navegação é gerado dinamicamente por `js/nav.js` a partir de
-uma única lista (`TABS`) — todas as páginas herdam o mesmo menu
-automaticamente, sem precisar editar cada arquivo HTML individualmente.
+O menu de navegação é gerado por `js/nav.js` a partir de uma única lista
+(`TABS`): todas as páginas herdam o mesmo menu, sem editar cada HTML.
 
 ## Estrutura de pastas
 
 ```
-rfr-v2/
-├── index.html, equipe.html, destaques.html, ...   → páginas do site
+.
+├── *.html                          → páginas do site
 ├── css/
-│   └── styles.css                                  → estilo global
+│   └── styles.css                  → estilo global
 ├── js/
-│   ├── nav.js                                       → menu (fonte única) + widget de câmbio
-│   ├── portao-entrada.js                             → portão de entrada + modal de vídeo tutorial
-│   ├── destaques.js                                 → destaques mensais
-│   ├── equipe.js                                     → equipe nacional
-│   ├── projetos.js                                   → projetos por área de enfoque
-│   └── carrossel-home.js                            → carrossel de projetos na Início (lê os dados de projetos.js)
-├── assets/                                           → imagens e fotos
-└── README.md
+│   ├── nav.js                      → menu (fonte única) + widget do Dólar Rotário
+│   ├── portao-entrada.js           → portão de entrada + menu e modal de vídeos
+│   ├── destaques.js                → destaques mensais
+│   ├── equipe.js                   → equipe nacional
+│   ├── projetos.js                 → projetos por área de enfoque
+│   └── carrossel-home.js           → carrossel da Início (lê os dados de projetos.js)
+├── assets/                         → imagens, fotos e dolar-rotario.json
+└── .github/                        → automação do Dólar Rotário (workflows + script)
 ```
+
+## Como contribuir
+
+1. Faça as alterações na branch `feature/dev` (ou numa branch criada a
+   partir dela).
+2. Abra um pull request para a `main`.
+3. Depois de aprovado e mesclado, o GitHub Pages publica sozinho em cerca
+   de um minuto — tudo que está na `main` vai ao ar.
+
+Não há etapa de build: para testar localmente, basta servir a pasta (por
+exemplo, `python3 -m http.server`) e abrir `http://localhost:8000`.
+
+## Manutenção
+
+**Destaques** (`js/destaques.js`): a cada mês fechado, adicione um bloco
+em `PERIODOS_MENSAIS` com os três distritos (ouro, prata e bronze) e o
+valor contribuído em dólares. Cada mês só aparece no site a partir do
+**dia 10 do mês seguinte** — dá para cadastrar antes, sem vazar a
+informação. A página abre sempre no mês liberado mais recente.
+
+**Equipe** (`js/equipe.js`): edite nome, cargo, distrito e foto de cada
+membro na lista `EQUIPE`.
+
+**Projetos** (`js/projetos.js`): adicione projetos seguindo o mesmo
+padrão. O carrossel da Início lê essa mesma lista, então um projeto novo
+aparece nos dois lugares.
+
+**Menu** (`js/nav.js`): para adicionar, remover ou reordenar abas, edite
+só a lista `TABS`. Para trazer Campanhas de volta, descomente a linha
+correspondente.
+
+## Portão de entrada e vídeos tutoriais
+
+`js/portao-entrada.js` mostra, na primeira página aberta em cada sessão do
+navegador, um popup obrigatório perguntando se a pessoa é dirigente de
+distrito ou membro de clube. Depois da escolha, abre um menu com os
+vídeos relevantes para aquele perfil (lista `MENUS`). No celular em pé, o
+vídeo abre girado, como se o aparelho estivesse deitado.
+
+Os vídeos ficam no Google Drive. Cada arquivo precisa estar com
+compartilhamento **"Qualquer pessoa com o link → Leitor"** (nunca
+"Editor") para funcionar incorporado no site sem permitir edição. Para
+adicionar ou trocar um vídeo: cadastre o link em `VIDEOS` e referencie a
+chave em `MENUS`.
+
+## Dólar Rotário (atualizado sozinho)
+
+A navbar mostra o valor oficial do Dólar Rotário publicado em
+rotary.org.br. Não há API pública para esse valor, então o site lê
+`assets/dolar-rotario.json`, mantido por um GitHub Action
+(`.github/workflows/atualizar-dolar-rotario.yml`) que roda todo dia à
+meia-noite de Brasília e também pode ser disparado em
+**Actions → Run workflow**.
+
+O script (`.github/scripts/atualizar_dolar_rotario.py`, com testes em
+`test_atualizar_dolar_rotario.py`) só atualiza o arquivo se encontrar o
+padrão esperado na página. Se a Rotary mudar o layout, a automação para
+de atualizar (sem gravar valor errado) e abre uma issue avisando; nesse
+caso, o padrão de busca do script precisa ser ajustado.
 
 ## Tecnologias
 
 - HTML5, CSS3 e JavaScript (ES6+), sem frameworks nem etapa de build
 - Fonte DM Sans (Google Fonts)
-- Relatórios incorporados via Looker Studio (Google Data Studio)
+- Relatórios incorporados via Looker Studio
+- Vídeos hospedados no Google Drive
 - Formulário de contato via Google Forms
-
-## Como publicar
-
-1. Faça o clone ou baixe este repositório.
-2. Publique a pasta como está em qualquer hospedagem de site estático
-   (GitHub Pages, Netlify, Vercel, etc.) — não há etapa de build.
-3. Para GitHub Pages: em **Settings → Pages**, selecione a branch
-   principal e a raiz do repositório como origem.
-
-## Manutenção mensal
-
-**Destaques** (`js/destaques.js`): a cada mês fechado, adicione um novo
-bloco em `PERIODOS_MENSAIS` com os três distritos (ouro, prata, bronze)
-e o valor total contribuído. A página seleciona automaticamente o mês a
-exibir com base na data atual — não é necessário alterar HTML.
-
-**Equipe** (`js/equipe.js`): edite nome, cargo, distrito e foto de cada
-membro diretamente na lista `EQUIPE`.
-
-**Projetos** (`js/projetos.js`): siga o mesmo padrão para adicionar
-novos projetos por área de enfoque. O carrossel da Início (`index.html`,
-motor em `js/carrossel-home.js`) lê essa mesma lista — não precisa
-cadastrar os projetos em dois lugares, um novo projeto já aparece
-sozinho no carrossel.
-
-## Portão de entrada + vídeos tutoriais
-
-`js/portao-entrada.js` mostra, na primeira página que a pessoa abrir em
-cada sessão do navegador, um popup obrigatório (não é possível fechar
-sem escolher) perguntando se ela é "dirigente do seu distrito" ou
-"membro do seu clube". Depois da escolha, abre um menu (esse fechável)
-com os vídeos tutoriais relevantes pro papel — cada papel vê uma lista
-diferente (ver `MENUS` no topo do arquivo). Escolhendo um vídeo, ele
-abre por cima do menu; fechando o vídeo, volta pro menu, sem precisar
-escolher o papel de novo.
-
-Os vídeos ficam hospedados no Google Drive, numa pasta compartilhada só
-com a equipe — cada arquivo individual precisa estar com permissão
-"Qualquer pessoa com o link → Leitor" (não "Editor") pra funcionar
-embutido no site sem abrir brecha de edição. Pra adicionar ou trocar um
-vídeo: cadastre o embed em `VIDEOS` e referencie a chave em `MENUS`.
-
-## Dólar Rotário na navbar (atualizado sozinho)
-
-`js/nav.js` (função `montarWidgetCambio`) mostra, no lugar onde antes
-ficava o botão de acesso, o valor OFICIAL do Dólar Rotário — o mesmo
-número publicado no topo de rotary.org.br (ex.: "Dólar Rotário -
-Setembro de 2026 - R$ 5,19"). Não existe API pública pra esse valor,
-então o widget lê `assets/dolar-rotario.json`, um arquivo local do
-próprio site (busca same-origin, sem CORS).
-
-Esse JSON é mantido em dia sozinho por um GitHub Action
-(`.github/workflows/atualizar-dolar-rotario.yml`, roda todo dia à
-meia-noite de Brasília, e também pode ser disparado manualmente em
-Actions → Run workflow). Ele raspa a página da rotary.org.br
-(`.github/scripts/atualizar_dolar_rotario.py`) e só commita se achar o
-padrão esperado — se a Rotary mudar o layout daquela página, a
-automação para de atualizar (sem sobrescrever com valor errado) e abre
-uma issue automaticamente pra avisar; nesse caso o regex do script
-precisa ser ajustado à mão.
 
 ## Licença e créditos
 
 Conteúdo institucional da Fundação Rotária (The Rotary Foundation) e do
-Rotaract Brasil. Desenvolvido para uso interno da equipe de assessoria
-nacional de Fundação Rotária.
+Rotaract Brasil. Todos os direitos reservados. Mantido pela equipe de
+assessoria nacional de Fundação Rotária.

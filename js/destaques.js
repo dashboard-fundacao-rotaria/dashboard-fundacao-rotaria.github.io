@@ -17,7 +17,7 @@
 //
 // medalha: "prata" | "ouro" | "bronze"
 // distrito: só o número (ex: "4590") — não usamos mais nome de clube nem foto
-// valor: total de contribuição do distrito no período, em reais (número,
+// valor: total de contribuição do distrito no período, em dólares (número,
 //        sem formatação — a formatação em "US$ X.XXX,XX" é feita sozinha)
 // motivo: opcional; se não preencher, usa o texto genérico em
 //         MOTIVO_PADRAO lá embaixo
@@ -125,22 +125,9 @@ function todosOsPeriodos() {
 }
 
 function chavePeriodoAtual(periodos) {
-  // BUG CORRIGIDO: a versão anterior calculava "mês atual - 1" e exigia
-  // que existisse um bloco EXATAMENTE com esse ano/mês em PERIODOS_MENSAIS.
-  // Isso só funcionava no único mês em que essa conta batia certinho com
-  // o último mês cadastrado — em qualquer outro mês (inclusive o motivo
-  // do bug reportado), a chave calculada não existia em lugar nenhum,
-  // caía no `existe ? ... : PERIODO_FALLBACK`, e a página voltava pro
-  // Ano Rotário 2025-26 em vez de continuar mostrando o mês mais recente
-  // já liberado (ex: Julho).
-  //
-  // `periodos` já vem filtrado (só meses com data de liberação vencida,
-  // ver todosOsPeriodos) e ordenado do mais recente pro mais antigo, com
-  // o PERIODO_FALLBACK sempre por último. Então o período "atual" é
-  // simplesmente o primeiro da lista — não precisa recalcular nada por
-  // data aqui. Isso resolve o bug e também deixa de exigir que alguém
-  // cadastre o mês certinho no dia certinho: assim que um novo mês for
-  // adicionado e sua data de liberação passar, ele vira o padrão sozinho.
+  // `periodos` já vem filtrado (só meses já liberados) e ordenado do mais
+  // recente pro mais antigo, com o PERIODO_FALLBACK por último: o atual é
+  // simplesmente o primeiro da lista.
   return periodos[0] ? periodos[0].chave : PERIODO_FALLBACK.chave;
 }
 
