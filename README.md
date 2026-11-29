@@ -135,6 +135,11 @@ caso, o padrão de busca do script precisa ser ajustado.
 
 ## Licença e créditos
 
-Conteúdo institucional da Fundação Rotária (The Rotary Foundation) e do
-Rotaract Brasil. Todos os direitos reservados. Mantido pela equipe de
-assessoria nacional de Fundação Rotária.
+Mantido pela Assessoria Nacional de Fundação Rotária do Rotaract Brasil.
+
+Os textos originais, o layout e o código do site estão sob a licença
+[Creative Commons Atribuição-NãoComercial 4.0 (CC BY-NC 4.0)](https://creativecommons.org/licenses/by-nc/4.0/deed.pt-br):
+pode reaproveitar, com crédito e sem fins comerciais. Ficam de fora as
+marcas e logotipos do Rotary e do Rotaract, as fotos de pessoas e de
+projetos e o conteúdo da Fundação Rotária e de terceiros — veja os
+detalhes em [`LICENSE`](LICENSE).
