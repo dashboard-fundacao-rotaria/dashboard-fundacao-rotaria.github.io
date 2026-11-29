@@ -19,6 +19,7 @@ const TABS = [
   ]},
   { href: "rotary-direct.html", label: "Rotary Direct" },
   { href: "abtrf.html", label: "ABTRF" },
+  { href: "seguro-solidario.html", label: "Adesão ao Seguro Solidário" },
   // Campanhas escondida até ter conteúdo — campanhas.html continua no
   // repositório; pra voltar, descomente a linha abaixo.
   // { href: "campanhas.html", label: "Campanhas" },

@@ -42,6 +42,7 @@ O site funciona como um hub de navegação e comunicação, reunindo:
 | Doações por Fundo | `estat-fundo.html` |
 | Rotary Direct | `rotary-direct.html` |
 | ABTRF | `abtrf.html` |
+| Adesão ao Seguro Solidário (sistema da ARCCA embutido) | `seguro-solidario.html` |
 | Fale Conosco | `contato.html` |
 | Campanhas (fora do menu até ter conteúdo) | `campanhas.html` |
 
