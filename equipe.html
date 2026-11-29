@@ -19,26 +19,8 @@
 <nav class="tabs-relatorio" id="tabs-relatorio" aria-label="Navegação do relatório"></nav>
 
 
-<!--
-  TESTE: antes essa página mostrava a imagem estática do Canva no desktop
-  (min-width:900px) e só usava esse grid dinâmico no mobile. Trocamos pra
-  usar o grid em qualquer tela — vantagem: nunca mais fica desatualizado,
-  edite só js/equipe.js. Se quiser voltar pro esquema anterior (imagem do
-  Canva no desktop), volte a colocar aqui:
-  <div class="canva-full">
-    <img src="assets/equipe/equipe-canva.png" alt="..." class="canva-img">
-  </div>
-  ...e reative a media query ".canva-full{display:none}" abaixo de 900px
-  em css/styles.css (procure "TESTE: grid substituindo Canva" lá).
--->
-
-<!--
-  Páginas com imagem do Canva já têm essa faixa colorida grossa
-  desenhada dentro do próprio PNG. Como tiramos a imagem daqui (ver
-  comentário acima), a faixa precisa ser recriada em CSS — mesmo padrão
-  usado em Destaques — pra manter a mesma identidade visual das outras
-  páginas.
--->
+<!-- Os cards da equipe são gerados por js/equipe.js: para editar nomes,
+     cargos ou fotos, mexa só na lista EQUIPE daquele arquivo. -->
 <div class="faixa-decorativa"></div>
 
 <main class="pagina-conteudo pagina-conteudo-full pagina-equipe">

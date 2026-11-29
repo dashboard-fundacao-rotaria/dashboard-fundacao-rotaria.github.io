@@ -378,36 +378,6 @@ body{
 }
 
 /* ==========================================================================
-   4b) IMAGEM REAL DO CANVA — full-bleed, compartilhada por Equipe, Guia,
-   Sobre e Doação. Mesmo tratamento da capa (seção 4), por isso as regras
-   são idênticas às de ".capa"/".capa-imagem-real" — só nomes diferentes.
-   Só em telas grandes; abaixo de 900px o fallback em HTML assume.
-   ========================================================================== */
-.canva-full{
-  position:relative;overflow:hidden;
-  width:100%;margin:0;padding:0;
-}
-.canva-img{display:block;width:100%;height:auto;}
-@media (max-width:899px){
-  .canva-full{display:none;}
-}
-
-/* Botão real sobreposto a um botão que existe só como pixel na
-   imagem — mesma cor/texto do desenho original, mas clicável de
-   verdade (hover, foco por teclado, cursor de link). O font-size usa
-   vw pra escalar proporcionalmente à imagem em qualquer largura de
-   tela, já que a imagem também escala com width:100%. */
-.btn-overlay-real{
-  position:absolute;display:flex;align-items:center;justify-content:center;
-  border-radius:999px;color:#fff;font-weight:700;text-decoration:none;
-  font-size:clamp(12px, 1.4vw, 22px);letter-spacing:.2px;
-  transition:opacity .15s ease;
-}
-.btn-overlay-real:hover,
-.btn-overlay-real:focus-visible{opacity:.85;}
-.btn-overlay-real:focus-visible{outline:2px solid #fff;outline-offset:-4px;}
-
-/* ==========================================================================
    4c) CARROSSEL DE PROJETOS (Home) — banner rotativo com os projetos
    cadastrados em js/projetos.js, no topo da index.html (onde antes
    ficava a capa). Ver js/carrossel-home.js pro motor.
@@ -591,7 +561,6 @@ body{
 .secao-doe{background:var(--bg-card);border-radius:20px;border:1px solid var(--borda);padding:32px 32px 40px;}
 .secao-doe .secao-titulo{margin-bottom:20px;font-size:30px;}
 .botoes-doe{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:28px;}
-.tag-doe{margin-bottom:24px;}
 .tres-colunas{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
 .quatro-colunas{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:20px;}
 .coluna-doe{
@@ -654,11 +623,6 @@ body{
 .destaques-filtro select{
   padding:9px 12px;border-radius:10px;border:1px solid #ddd;
   background:#fff;font-size:13.5px;color:var(--ink);min-width:220px;
-}
-.aviso-modo-teste{
-  background:#fff3d6;border:1px solid #f0d38a;color:#8a5a00;
-  font-size:12.5px;font-weight:600;padding:10px 14px;border-radius:10px;
-  margin-bottom:18px;
 }
 .destaques-proxima{
   text-align:center;font-size:12.5px;color:#c0392b;font-weight:600;
@@ -764,19 +728,7 @@ body{
   .membro-equipe-centralizado .membro-equipe{max-width:100%;}
 }
 
-/* Grid dinâmico — visível em qualquer tela.
-   TESTE: grid substituindo Canva (ver comentário em equipe.html). Antes,
-   esta regra escondia o grid em telas grandes pra dar lugar à imagem do
-   Canva. Removida de propósito — se quiser voltar ao esquema anterior,
-   restaure este bloco:
-   @media (min-width:900px){
-     .equipe-conteudo-fallback{
-       position:absolute !important;width:1px;height:1px;margin:-1px;
-       padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;
-       border:0;
-     }
-   }
-*/
+/* Grid da equipe, gerado por js/equipe.js. */
 .equipe-conteudo-fallback{max-width:1040px;margin:0 auto;}
 
 /* ==========================================================================
@@ -866,16 +818,11 @@ select#filtro{
 /* ==========================================================================
    12) PAINÉIS DE ESTATÍSTICA
    ========================================================================== */
-.aviso-verificacao{
-  font-size:13px;color:#8a5a00;background:#fff3d6;border:1px solid #f0d38a;
-  border-radius:10px;padding:12px 16px;margin:0 0 20px;max-width:70ch;
-}
 .embed-wrap{
   border-radius:16px;overflow:hidden;border:1px solid var(--borda);
   background:#fff;
 }
 .embed-wrap iframe{width:100%;height:820px;border:0;display:block;}
-.embed-aviso{font-size:12.5px;color:var(--ink-soft);margin-top:14px;}
 
 /* Layout expandido (Geral / Área 29 / Área 31) — mesmo espírito da
    capa: ocupa a largura toda, sem título/aviso na página (o próprio
@@ -936,7 +883,6 @@ select#filtro{
 }
 
 @media (max-width:560px){
-  .site-header{flex-direction:column;align-items:flex-start;}
   .toolbar{flex-direction:column;align-items:flex-start;}
   select#filtro{width:100%;}
 }
